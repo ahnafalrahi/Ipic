@@ -1,11 +1,16 @@
 import React from 'react'
 import ImageUpload from './ImageUpload'
 import ImagePreview from './ImagePreview'
+import {useState} from 'react'
+import { enhancedImageApi } from '../utils/enhanceImageAPI'
+
 
 const Home = () => {
-    const [uploadedImage, setUploadedImage] = React.useState(null)
-    const [enhancedImage, setEnhancedImage] = React.useState(null)
-    const [loading, setLoading] = React.useState(false)
+    const [uploadedImage, setUploadedImage] = useState(null)
+    const [enhancedImage, setEnhancedImage] = useState(null)
+    const [loading, setLoading] = useState(false)
+
+
     const UploadImageHandler = async (file) => {
         setUploadedImage(URL.createObjectURL(file))
         setLoading(true);
@@ -17,23 +22,38 @@ const Home = () => {
 
             //code that may throw an error
 
-        }catch (error) {
-            setLoading(false);
-            alert('An error occurred while processing the image. Please try again.');
+        }
+        
+        catch (error) {
+            console.log(error);
+            // alert('An error occurred while processing the image. Please try again.');
 
             //code that handles the error
         }
         
 
     }
+
+    // console.log(enhancedImage.image);
+
+
+
+
+
   return (
-    <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+    <>
         <ImageUpload UploadImageHandler={UploadImageHandler} />
-        <ImagePreview loading={loading} uploadedImage={uploadedImage}
-         enhancedImage={enhancedImage} />
+
+        <ImagePreview
+
+         loading={loading} 
+         uploadedImage={uploadedImage}
+         enhancedImage={enhancedImage?.image}
+         
+          />
 
 
-        </div>
+        </>
   )
 }
 
